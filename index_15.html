@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meža Māja — Viesu nams & Pirts</title>
+  <meta name="description" content="Autentiska latviešu viesu māja ar pirts rituāliem Vidzemes sirdī.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF7F2; --bg-dark: #2C2417; --accent: #8B6914; --accent-light: #C4A44A;
+      --text: #3A3226; --text-light: #7A7060; --white: #FFFFFF; --cream: #F5EFE3;
+      --sage: #7A8B6F; --border: #E2D9C8;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cormorant Garamond', Georgia, serif; background: var(--bg); color: var(--text); }
+    .sans { font-family: 'Nunito Sans', sans-serif; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 0; transition: all 0.4s ease; }
+    nav.scrolled { background: rgba(250,247,242,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 12px 0; }
+    .nav-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; display: flex; justify-content: space-between; align-items: center; }
+    .logo-text { font-size: 26px; font-weight: 700; color: var(--white); letter-spacing: 1px; transition: color 0.4s; cursor: pointer; }
+    nav.scrolled .logo-text { color: var(--accent); }
+    .logo-sub { display: block; font-size: 11px; letter-spacing: 3px; color: rgba(255,255,255,0.8); text-transform: uppercase; transition: color 0.4s; }
+    nav.scrolled .logo-sub { color: var(--text-light); }
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-link { cursor: pointer; font-size: 13px; font-weight: 400; color: rgba(255,255,255,0.85); text-transform: uppercase; letter-spacing: 1.5px; transition: all 0.3s; border-bottom: 2px solid transparent; padding-bottom: 4px; text-decoration: none; }
+    .nav-link:hover, .nav-link.active { color: var(--accent-light); border-bottom-color: var(--accent-light); font-weight: 700; }
+    nav.scrolled .nav-link { color: var(--text); }
+    nav.scrolled .nav-link:hover, nav.scrolled .nav-link.active { color: var(--accent); border-bottom-color: var(--accent); }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+    .hamburger span { display: block; width: 24px; height: 2px; margin: 5px 0; background: var(--white); transition: 0.3s; }
+    nav.scrolled .hamburger span { background: var(--text); }
+
+    /* HERO */
+    .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(165deg, var(--bg-dark) 0%, #4A3F2F 40%, #3D5A3A 70%, #2C4A28 100%); position: relative; overflow: hidden; text-align: center; padding: 0 24px; }
+    .hero-overlay1 { position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, rgba(139,105,20,0.15) 0%, transparent 70%); }
+    .hero-content { position: relative; z-index: 2; animation: fadeUp 1.2s ease; }
+    .hero-label { font-size: 14px; letter-spacing: 6px; color: var(--accent-light); text-transform: uppercase; margin-bottom: 24px; }
+    .hero h1 { font-size: clamp(42px, 7vw, 80px); font-weight: 300; color: var(--white); line-height: 1.1; margin: 0 0 20px; letter-spacing: -1px; }
+    .hero p { font-size: clamp(18px, 2.5vw, 24px); font-weight: 300; color: rgba(255,255,255,0.7); max-width: 600px; margin: 0 auto 40px; line-height: 1.6; }
+    .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--accent); color: var(--white); border: none; padding: 16px 40px; font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: opacity 0.3s; text-decoration: none; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.4); padding: 16px 40px; font-size: 14px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; text-decoration: none; }
+    .btn-outline:hover { border-color: var(--white); }
+    .scroll-arrow { position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); animation: bounce 2s infinite; color: rgba(255,255,255,0.4); font-size: 28px; }
+
+    /* SECTIONS */
+    .section { padding: 100px 24px; max-width: 1100px; margin: 0 auto; }
+    .section-label { font-size: 12px; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; }
+    .section-title { font-size: 42px; font-weight: 400; margin: 16px 0 12px; line-height: 1.2; }
+    .section-desc { font-size: 15px; color: var(--text-light); max-width: 500px; }
+    .section-center { text-align: center; margin-bottom: 60px; }
+    .section-center .section-desc { margin: 0 auto; }
+    .divider { max-width: 200px; margin: 0 auto; border: none; border-top: 1px solid var(--border); }
+
+    /* ABOUT */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-text p { font-size: 16px; font-weight: 300; line-height: 1.8; color: var(--text-light); margin-bottom: 20px; }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 32px; }
+    .stat-num { font-size: 32px; font-weight: 600; color: var(--accent); }
+    .stat-label { font-size: 13px; color: var(--text-light); letter-spacing: 1px; }
+    .about-card { background: linear-gradient(135deg, rgba(122,139,111,0.2), rgba(139,105,20,0.13)); border-radius: 4px; padding: 40px; min-height: 400px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+    .about-card .emoji-big { font-size: 100px; margin-bottom: 20px; }
+    .about-card h3 { font-size: 20px; font-weight: 500; margin-bottom: 8px; }
+    .about-card p { font-size: 14px; color: var(--text-light); line-height: 1.8; }
+
+    /* ROOMS */
+    .rooms-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .room-card { background: var(--white); border: 1px solid var(--border); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; }
+    .room-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+    .room-img { background: linear-gradient(135deg, var(--cream), rgba(122,139,111,0.13)); padding: 40px 30px; text-align: center; border-bottom: 1px solid var(--border); }
+    .room-img span { font-size: 50px; }
+    .room-body { padding: 28px 30px; }
+    .room-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+    .room-name { font-size: 22px; font-weight: 500; }
+    .room-price { font-size: 24px; font-weight: 600; color: var(--accent); text-align: right; }
+    .room-price small { display: block; font-size: 11px; font-weight: 400; color: var(--text-light); }
+    .room-desc { font-size: 14px; color: var(--text-light); line-height: 1.7; margin: 0 0 16px; }
+    .room-meta { display: flex; gap: 16px; font-size: 12px; color: var(--text-light); margin-bottom: 16px; }
+    .amenities { display: flex; flex-wrap: wrap; gap: 6px; }
+    .amenity { font-size: 11px; padding: 4px 10px; background: var(--cream); color: var(--text-light); border-radius: 2px; }
+    .btn-dark { margin-top: 20px; width: 100%; background: var(--bg-dark); color: var(--white); border: none; padding: 12px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: background 0.3s; }
+    .btn-dark:hover { background: #3d3228; }
+
+    /* RITUALS */
+    .rituals-section { background: var(--bg-dark); padding: 100px 24px; color: var(--white); }
+    .rituals-inner { max-width: 1100px; margin: 0 auto; }
+    .rituals-section .section-label { color: var(--accent-light); }
+    .rituals-section .section-desc { color: rgba(255,255,255,0.6); }
+    .rituals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .ritual-card { border: 1px solid rgba(255,255,255,0.12); padding: 32px; background: rgba(255,255,255,0.04); transition: background 0.3s; }
+    .ritual-card:hover { background: rgba(255,255,255,0.08); }
+    .ritual-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+    .ritual-name { font-size: 22px; font-weight: 500; margin: 0 0 6px; }
+    .ritual-meta { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .ritual-price { font-size: 28px; font-weight: 600; color: var(--accent-light); text-align: right; }
+    .ritual-price small { display: block; font-size: 11px; font-weight: 400; color: rgba(255,255,255,0.4); }
+    .ritual-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.7; margin: 0 0 20px; }
+    .ritual-steps-wrap { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 16px; margin-bottom: 20px; }
+    .ritual-steps-label { font-size: 11px; letter-spacing: 2px; color: var(--accent-light); text-transform: uppercase; margin-bottom: 10px; }
+    .ritual-steps { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .ritual-steps .arrow { margin: 0 8px; color: var(--accent-light); }
+    .btn-gold { width: 100%; background: var(--accent); color: var(--white); border: none; padding: 12px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; }
+    .btn-gold:hover { opacity: 0.9; }
+
+    /* GALLERY */
+    .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .gallery-item { display: flex; flex-direction: column; justify-content: center; align-items: center; cursor: pointer; position: relative; transition: transform 0.3s; aspect-ratio: 1/1; }
+    .gallery-item:hover { transform: scale(1.02); }
+    .gallery-item.large { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+    .gallery-item .g-emoji { margin-bottom: 8px; }
+    .gallery-item .g-title { font-size: 12px; color: rgba(0,0,0,0.5); text-align: center; padding: 0 8px; }
+    .gallery-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0); transition: background 0.3s; }
+    .gallery-item:hover .gallery-overlay { background: rgba(0,0,0,0.1); }
+
+    /* LIGHTBOX */
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 2000; display: none; justify-content: center; align-items: center; }
+    .lightbox.open { display: flex; }
+    .lightbox-content { width: 70vw; height: 70vh; max-width: 800px; display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative; }
+    .lightbox-content .g-emoji { font-size: 120px; }
+    .lightbox-content .g-title { font-size: 16px; margin-top: 16px; color: rgba(0,0,0,0.6); }
+    .lightbox-close { position: absolute; top: 16px; right: 16px; background: rgba(0,0,0,0.3); color: #fff; border: none; width: 36px; height: 36px; font-size: 18px; cursor: pointer; border-radius: 50%; }
+    .lightbox-nav { position: absolute; bottom: 20px; display: flex; gap: 16px; align-items: center; }
+    .lightbox-nav button { background: rgba(0,0,0,0.3); color: #fff; border: none; padding: 8px 20px; cursor: pointer; font-size: 16px; }
+    .lightbox-counter { font-size: 13px; color: rgba(0,0,0,0.5); }
+
+    /* BOOKING */
+    .booking-section { background: var(--cream); padding: 100px 24px; }
+    .booking-inner { max-width: 700px; margin: 0 auto; }
+    .booking-form { background: var(--white); padding: 40px; border: 1px solid var(--border); }
+    .form-group { margin-bottom: 28px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: var(--text); margin-bottom: 6px; text-transform: uppercase; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    input, select, textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--border); background: var(--bg); font-family: 'Nunito Sans', sans-serif; font-size: 14px; color: var(--text); outline: none; transition: border 0.2s; }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; }
+    .service-btns { display: flex; gap: 12px; }
+    .service-btn { flex: 1; padding: 12px; border: 1px solid var(--border); background: transparent; color: var(--text-light); font-family: 'Nunito Sans', sans-serif; font-size: 13px; cursor: pointer; transition: all 0.2s; }
+    .service-btn.active { border-color: var(--accent); background: rgba(139,105,20,0.07); color: var(--accent); }
+    .guest-counter { display: flex; align-items: center; gap: 16px; }
+    .counter-btn { width: 36px; height: 36px; border: 1px solid var(--border); background: transparent; font-size: 18px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text); }
+    .counter-val { font-size: 20px; font-weight: 500; min-width: 30px; text-align: center; }
+    .form-divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+    .form-section-label { font-size: 11px; letter-spacing: 2px; color: var(--accent); text-transform: uppercase; margin-bottom: 20px; padding-top: 32px; }
+    .btn-submit { width: 100%; background: var(--accent); color: var(--white); border: none; padding: 16px; font-size: 14px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: opacity 0.3s; }
+    .btn-submit:hover { opacity: 0.9; }
+    .form-note { font-size: 12px; color: var(--text-light); text-align: center; margin-top: 16px; }
+    .success-msg { background: var(--sage); color: var(--white); padding: 40px; text-align: center; display: none; }
+    .success-msg.show { display: block; }
+    .success-msg .check { font-size: 48px; margin-bottom: 16px; }
+    .success-msg h3 { font-size: 24px; font-weight: 400; margin-bottom: 12px; }
+    .success-msg p { font-size: 14px; opacity: 0.9; line-height: 1.6; }
+
+    /* CONTACTS */
+    .contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+    .contact-item { display: flex; gap: 16px; margin-bottom: 28px; }
+    .contact-icon { font-size: 24px; width: 36px; flex-shrink: 0; }
+    .contact-label { font-size: 13px; font-weight: 600; letter-spacing: 1px; margin-bottom: 4px; }
+    .contact-val { font-size: 14px; color: var(--text-light); white-space: pre-line; line-height: 1.6; }
+    .social-links { margin-top: 32px; display: flex; gap: 16px; }
+    .social-link { font-size: 12px; padding: 8px 16px; border: 1px solid var(--border); cursor: pointer; color: var(--text-light); transition: all 0.3s; text-decoration: none; }
+    .social-link:hover { border-color: var(--accent); color: var(--accent); }
+    .map-wrap { width: 100%; height: 400px; overflow: hidden; }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; }
+    .map-gps { font-size: 12px; color: var(--text-light); margin-top: 12px; text-align: center; }
+
+    /* FOOTER */
+    footer { background: var(--bg-dark); color: rgba(255,255,255,0.5); padding: 48px 24px; text-align: center; }
+    footer .footer-name { font-size: 22px; font-weight: 600; color: var(--white); margin-bottom: 8px; font-family: 'Cormorant Garamond', serif; }
+    footer .footer-sub { font-size: 12px; letter-spacing: 2px; margin-bottom: 24px; }
+    footer .footer-copy { font-size: 12px; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(10px); } }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .nav-links { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(250,247,242,0.98); flex-direction: column; justify-content: center; align-items: center; gap: 24px; }
+      .nav-links.open { display: flex; }
+      .nav-links.open .nav-link { color: var(--text); font-size: 16px; }
+      .hamburger { display: block; z-index: 1001; }
+      .about-grid, .rooms-grid, .rituals-grid, .contacts-grid, .form-row { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item.large { grid-column: span 1; grid-row: span 1; }
+      .hero h1 { font-size: 36px; }
+      .section-title { font-size: 32px; }
+      .lightbox-content { width: 90vw; height: 60vh; }
+      .booking-form { padding: 24px; }
+      .service-btns { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <div onclick="scrollToSection('sakums')" style="cursor:pointer">
+      <span class="logo-text">MEŽA MĀJA</span>
+      <span class="logo-sub sans">Viesu nams & Pirts</span>
+    </div>
+    <div class="nav-links sans" id="navLinks">
+      <a class="nav-link active" onclick="scrollToSection('sakums')">Sākums</a>
+      <a class="nav-link" onclick="scrollToSection('par-mums')">Par mums</a>
+      <a class="nav-link" onclick="scrollToSection('izmitinasana')">Izmitināšana</a>
+      <a class="nav-link" onclick="scrollToSection('pirts')">Pirts rituāli</a>
+      <a class="nav-link" onclick="scrollToSection('galerija')">Galerija</a>
+      <a class="nav-link" onclick="scrollToSection('rezervacija')">Rezervācija</a>
+      <a class="nav-link" onclick="scrollToSection('kontakti')">Kontakti</a>
+    </div>
+    <button class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="sakums">
+  <div class="hero-overlay1"></div>
+  <div class="hero-content">
+    <div class="hero-label sans">Vidzemes sirdī · Pie ezera</div>
+    <h1>Meža Māja</h1>
+    <p class="sans">Autentiska latviešu viesu māja ar pirts rituāliem,<br>kur mežs satiek ezeru un laiks apstājas</p>
+    <div class="hero-btns sans">
+      <a class="btn-primary sans" onclick="scrollToSection('rezervacija')">Rezervēt</a>
+      <a class="btn-outline sans" onclick="scrollToSection('pirts')">Pirts rituāli</a>
+    </div>
+  </div>
+  <div class="scroll-arrow">↓</div>
+</section>
+
+<!-- PAR MUMS -->
+<section class="section" id="par-mums">
+  <div class="about-grid">
+    <div class="about-text">
+      <span class="section-label sans">Mūsu stāsts</span>
+      <h2 class="section-title">Par Meža Māju</h2>
+      <p class="sans">Meža Māja ir ģimenes viesu nams Vidzemes sirdī, dibināts 2008. gadā. Mūsu saimniecība atrodas gleznainā vietā pie meža ezera, kur dabas miers apvienojas ar latviešu viesmīlības tradīcijām.</p>
+      <p class="sans">Piedāvājam mājīgu izmitināšanu, autentiskus pirts rituālus un iespēju baudīt Latvijas dabu tās skaistākajā veidolā. Mūsu pirtnieks Jānis ir apguvis senlatviešu pirts mākslu un piedāvā unikālus rituālus.</p>
+      <div class="stats-grid">
+        <div><div class="stat-num">15+</div><div class="stat-label sans">gadu pieredze</div></div>
+        <div><div class="stat-num">500+</div><div class="stat-label sans">apmierināti viesi</div></div>
+        <div><div class="stat-num">4</div><div class="stat-label sans">mājīgi numuri</div></div>
+        <div><div class="stat-num">6</div><div class="stat-label sans">pirts rituāli</div></div>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="emoji-big">🏡</div>
+      <h3>Atrašanās vieta</h3>
+      <p class="sans">"Meža Māja"<br>Cēsu novads, Vidzeme<br>Latvija, LV-4101<br><br>📍 90 km no Rīgas<br>🚗 ~1.5h brauciena</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- IZMITINĀŠANA -->
+<section class="section" id="izmitinasana">
+  <div class="section-center">
+    <span class="section-label sans">Numuri</span>
+    <h2 class="section-title">Izmitināšana</h2>
+    <p class="section-desc sans">Četri unikāli numuri ar koka apdari, mājīgu atmosfēru un skatu uz dabu</p>
+  </div>
+  <div class="rooms-grid">
+
+    <div class="room-card">
+      <div class="room-img"><span>🌳</span></div>
+      <div class="room-body">
+        <div class="room-header"><h3 class="room-name">Ozolu numurs</h3><div class="room-price">€85<small class="sans">/ naktī</small></div></div>
+        <p class="room-desc sans">Romantisks numurs ar skatu uz mežu. Karaliska gulta, privāta vannas istaba ar lietusdušu, mini ledusskapis.</p>
+        <div class="room-meta sans"><span>👥 2 viesi</span><span>📐 28 m²</span></div>
+        <div class="amenities sans"><span class="amenity">Wi-Fi</span><span class="amenity">TV</span><span class="amenity">Kafijas automāts</span><span class="amenity">Fēns</span><span class="amenity">Dvieļi</span></div>
+        <button class="btn-dark sans" onclick="bookRoom('Ozolu numurs')">Rezervēt</button>
+      </div>
+    </div>
+
+    <div class="room-card">
+      <div class="room-img"><span>🌿</span></div>
+      <div class="room-body">
+        <div class="room-header"><h3 class="room-name">Bērzu suite</h3><div class="room-price">€130<small class="sans">/ naktī</small></div></div>
+        <p class="room-desc sans">Plaša ģimenes svīta ar atsevišķu guļamistabu un dzīvojamo zonu. Balkons ar skatu uz ezeru.</p>
+        <div class="room-meta sans"><span>👥 4 viesi</span><span>📐 45 m²</span></div>
+        <div class="amenities sans"><span class="amenity">Wi-Fi</span><span class="amenity">TV</span><span class="amenity">Mini virtuve</span><span class="amenity">Balkons</span><span class="amenity">Vannasistaba</span></div>
+        <button class="btn-dark sans" onclick="bookRoom('Bērzu suite')">Rezervēt</button>
+      </div>
+    </div>
+
+    <div class="room-card">
+      <div class="room-img"><span>🌲</span></div>
+      <div class="room-body">
+        <div class="room-header"><h3 class="room-name">Priežu numurs</h3><div class="room-price">€65<small class="sans">/ naktī</small></div></div>
+        <p class="room-desc sans">Mājīgs numurs ar koka apdari. Dubultā gulta, dušas kabīne, skats uz dārzu.</p>
+        <div class="room-meta sans"><span>👥 2 viesi</span><span>📐 22 m²</span></div>
+        <div class="amenities sans"><span class="amenity">Wi-Fi</span><span class="amenity">TV</span><span class="amenity">Fēns</span><span class="amenity">Dvieļi</span></div>
+        <button class="btn-dark sans" onclick="bookRoom('Priežu numurs')">Rezervēt</button>
+      </div>
+    </div>
+
+    <div class="room-card">
+      <div class="room-img"><span>🍃</span></div>
+      <div class="room-body">
+        <div class="room-header"><h3 class="room-name">Liepu apartaments</h3><div class="room-price">€175<small class="sans">/ naktī</small></div></div>
+        <p class="room-desc sans">Luksusa apartaments ar divām guļamistabām, pilnībā aprīkotu virtuvi un terasi. Ideāls lielākām kompānijām.</p>
+        <div class="room-meta sans"><span>👥 6 viesi</span><span>📐 60 m²</span></div>
+        <div class="amenities sans"><span class="amenity">Wi-Fi</span><span class="amenity">TV</span><span class="amenity">Pilna virtuve</span><span class="amenity">Terase</span><span class="amenity">Veļasmašīna</span></div>
+        <button class="btn-dark sans" onclick="bookRoom('Liepu apartaments')">Rezervēt</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PIRTS RITUĀLI -->
+<section class="rituals-section" id="pirts">
+  <div class="rituals-inner">
+    <div class="section-center">
+      <span class="section-label sans">Tradīcijas</span>
+      <h2 class="section-title">Pirts rituāli</h2>
+      <p class="section-desc sans">Autentiski latviešu pirts rituāli ar sertificētu pirtnieku</p>
+    </div>
+    <div class="rituals-grid">
+
+      <div class="ritual-card">
+        <div class="ritual-header">
+          <div><h3 class="ritual-name">Meža elpa</h3><div class="ritual-meta sans">⏱ 2 stundas · 👥 2–6 personas</div></div>
+          <div class="ritual-price">€120<small class="sans">/ sesija</small></div>
+        </div>
+        <p class="ritual-desc sans">Klasiskais pirts rituāls ar bērzu un ozolu slotām, medus un sāls skrubi, atpūtu pie ezera. Ietver zāļu tēju un uzkodas.</p>
+        <div class="ritual-steps-wrap">
+          <div class="ritual-steps-label sans">Rituāla gaita</div>
+          <div class="ritual-steps sans">Iesildīšanās pirtī <span class="arrow">→</span> Bērzu slotu pēršana <span class="arrow">→</span> Atdzesēšanās ezerā <span class="arrow">→</span> Medus-sāls skrubis <span class="arrow">→</span> Atpūta ar zāļu tēju</div>
+        </div>
+        <button class="btn-gold sans" onclick="bookRitual('Meža elpa')">Pieteikties</button>
+      </div>
+
+      <div class="ritual-card">
+        <div class="ritual-header">
+          <div><h3 class="ritual-name">Dzintara rituāls</h3><div class="ritual-meta sans">⏱ 3 stundas · 👥 2–4 personas</div></div>
+          <div class="ritual-price">€180<small class="sans">/ sesija</small></div>
+        </div>
+        <p class="ritual-desc sans">Premium rituāls ar dzintara aromterapiju, karstajiem akmeņiem, ķermeņa ietīšanu un relaksējošu masāžu.</p>
+        <div class="ritual-steps-wrap">
+          <div class="ritual-steps-label sans">Rituāla gaita</div>
+          <div class="ritual-steps sans">Aromterapijas pirts <span class="arrow">→</span> Karstie akmeņi <span class="arrow">→</span> Dzintara skrubis <span class="arrow">→</span> Ķermeņa ietīšana <span class="arrow">→</span> Relaksējoša masāža</div>
+        </div>
+        <button class="btn-gold sans" onclick="bookRitual('Dzintara rituāls')">Pieteikties</button>
+      </div>
+
+      <div class="ritual-card">
+        <div class="ritual-header">
+          <div><h3 class="ritual-name">Senlatviešu rituāls</h3><div class="ritual-meta sans">⏱ 4 stundas · 👥 4–10 personas</div></div>
+          <div class="ritual-price">€250<small class="sans">/ sesija</small></div>
+        </div>
+        <p class="ritual-desc sans">Autentisks senlatviešu pirts rituāls ar tradicionālām metodēm, pļavas zāļu slotām, bišu vasku procedūrām un bagātīgu mielastu.</p>
+        <div class="ritual-steps-wrap">
+          <div class="ritual-steps-label sans">Rituāla gaita</div>
+          <div class="ritual-steps sans">Zāļu tvaiks <span class="arrow">→</span> Pļavas slotu pēršana <span class="arrow">→</span> Bišu vaska procedūra <span class="arrow">→</span> Ledus procedūras <span class="arrow">→</span> Atpūta ar mielastu</div>
+        </div>
+        <button class="btn-gold sans" onclick="bookRitual('Senlatviešu rituāls')">Pieteikties</button>
+      </div>
+
+      <div class="ritual-card">
+        <div class="ritual-header">
+          <div><h3 class="ritual-name">Romantiķu vakars</h3><div class="ritual-meta sans">⏱ 2.5 stundas · 👥 2 personas</div></div>
+          <div class="ritual-price">€160<small class="sans">/ sesija</small></div>
+        </div>
+        <p class="ritual-desc sans">Intīms pirts piedzīvojums pārim ar šampanieša glāzi, aromātiskām svecēm, kopīgu SPA procedūru un privātu pirts izmantošanu.</p>
+        <div class="ritual-steps-wrap">
+          <div class="ritual-steps-label sans">Rituāla gaita</div>
+          <div class="ritual-steps sans">Privāta pirts <span class="arrow">→</span> Aromātiskās sveces <span class="arrow">→</span> Kopīgs skrubis <span class="arrow">→</span> Šampanietis <span class="arrow">→</span> Relaksācija</div>
+        </div>
+        <button class="btn-gold sans" onclick="bookRitual('Romantiķu vakars')">Pieteikties</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALERIJA -->
+<section class="section" id="galerija">
+  <div class="section-center">
+    <span class="section-label sans">Foto</span>
+    <h2 class="section-title">Galerija</h2>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-content" id="lightboxContent" onclick="event.stopPropagation()">
+    <span class="g-emoji" id="lbEmoji"></span>
+    <div class="g-title sans" id="lbTitle"></div>
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <div class="lightbox-nav">
+      <button onclick="event.stopPropagation();navLightbox(-1)">←</button>
+      <span class="lightbox-counter sans" id="lbCounter"></span>
+      <button onclick="event.stopPropagation();navLightbox(1)">→</button>
+    </div>
+  </div>
+</div>
+
+<!-- REZERVĀCIJA -->
+<section class="booking-section" id="rezervacija">
+  <div class="booking-inner">
+    <div class="section-center">
+      <span class="section-label sans">Pieteikšanās</span>
+      <h2 class="section-title">Rezervācija</h2>
+      <p class="section-desc sans">Aizpildiet formu un mēs sazināsimies 24 stundu laikā</p>
+    </div>
+
+    <div class="success-msg" id="successMsg">
+      <div class="check">✓</div>
+      <h3>Paldies par rezervāciju!</h3>
+      <p class="sans">Apstiprinājuma e-pasts nosūtīts uz norādīto adresi.<br>Mēs sazināsimies ar jums 24 stundu laikā.</p>
+    </div>
+
+    <div class="booking-form" id="bookingForm">
+      <div class="form-group">
+        <label class="sans">Pakalpojuma veids *</label>
+        <div class="service-btns sans">
+          <button class="service-btn active" onclick="setService(this,'room')">Nakšņošana</button>
+          <button class="service-btn" onclick="setService(this,'ritual')">Pirts rituāls</button>
+          <button class="service-btn" onclick="setService(this,'both')">Nakšņošana + Pirts</button>
+        </div>
+      </div>
+
+      <div class="form-group" id="roomSelect">
+        <label class="sans">Numurs</label>
+        <select class="sans" id="roomField">
+          <option value="">Izvēlieties numuru...</option>
+          <option value="Ozolu numurs">Ozolu numurs — €85/naktī</option>
+          <option value="Bērzu suite">Bērzu suite — €130/naktī</option>
+          <option value="Priežu numurs">Priežu numurs — €65/naktī</option>
+          <option value="Liepu apartaments">Liepu apartaments — €175/naktī</option>
+        </select>
+      </div>
+
+      <div class="form-group" id="ritualSelect" style="display:none">
+        <label class="sans">Pirts rituāls</label>
+        <select class="sans" id="ritualField">
+          <option value="">Izvēlieties rituālu...</option>
+          <option value="Meža elpa">Meža elpa — €120</option>
+          <option value="Dzintara rituāls">Dzintara rituāls — €180</option>
+          <option value="Senlatviešu rituāls">Senlatviešu rituāls — €250</option>
+          <option value="Romantiķu vakars">Romantiķu vakars — €160</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <div><label class="sans">Ierašanās datums *</label><input type="date" id="arriveField"></div>
+        <div><label class="sans">Izbraukšanas datums</label><input type="date" id="departField"></div>
+      </div>
+
+      <div class="form-group">
+        <label class="sans">Viesu skaits</label>
+        <div class="guest-counter">
+          <button class="counter-btn" onclick="changeGuests(-1)">−</button>
+          <span class="counter-val" id="guestCount">2</span>
+          <button class="counter-btn" onclick="changeGuests(1)">+</button>
+        </div>
+      </div>
+
+      <hr class="form-divider">
+      <div class="form-section-label sans">Kontaktinformācija</div>
+
+      <div class="form-group">
+        <label class="sans">Vārds, Uzvārds *</label>
+        <input type="text" id="nameField" placeholder="Jānis Bērziņš">
+      </div>
+      <div class="form-row">
+        <div><label class="sans">E-pasts *</label><input type="email" id="emailField" placeholder="janis@epasts.lv"></div>
+        <div><label class="sans">Tālrunis</label><input type="tel" id="phoneField" placeholder="+371 20000000"></div>
+      </div>
+      <div class="form-group">
+        <label class="sans">Piezīmes</label>
+        <textarea id="notesField" rows="3" placeholder="Papildu vēlmes vai jautājumi..."></textarea>
+      </div>
+
+      <button class="btn-submit sans" onclick="submitBooking()">Nosūtīt rezervāciju</button>
+      <p class="form-note sans">* Apstiprinājums tiks nosūtīts uz norādīto e-pastu. Saimnieks sazināsies 24h laikā.</p>
+    </div>
+  </div>
+</section>
+
+<!-- KONTAKTI -->
+<section class="section" id="kontakti">
+  <div class="contacts-grid">
+    <div>
+      <span class="section-label sans">Sazinieties</span>
+      <h2 class="section-title" style="margin-bottom:32px">Kontakti</h2>
+      <div class="contact-item"><span class="contact-icon">📍</span><div><div class="contact-label sans">Adrese</div><div class="contact-val sans">"Meža Māja", Cēsu novads,
+Vidzeme, LV-4101</div></div></div>
+      <div class="contact-item"><span class="contact-icon">📞</span><div><div class="contact-label sans">Tālrunis</div><div class="contact-val sans">+371 26 123 456</div></div></div>
+      <div class="contact-item"><span class="contact-icon">✉️</span><div><div class="contact-label sans">E-pasts</div><div class="contact-val sans">info@mezamaja.lv</div></div></div>
+      <div class="contact-item"><span class="contact-icon">🕐</span><div><div class="contact-label sans">Darba laiks</div><div class="contact-val sans">Katru dienu 8:00–21:00
+Reģistrēšanās no 15:00</div></div></div>
+      <div class="social-links sans">
+        <a class="social-link">Facebook</a>
+        <a class="social-link">Instagram</a>
+        <a class="social-link">WhatsApp</a>
+      </div>
+    </div>
+    <div>
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d139000!2d25.2!3d57.3!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46eecfb0e5073ded%3A0x400cfcd68f2fe30!2sCesis!5e0!3m2!1sen!2slv!4v1" allowfullscreen="" loading="lazy" title="Meža Māja lokācija"></iframe>
+      </div>
+      <div class="map-gps sans">GPS: 57.3119° N, 25.2748° E</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">MEŽA MĀJA</div>
+  <div class="footer-sub sans">VIESU NAMS & PIRTS · VIDZEME</div>
+  <div class="footer-copy sans">© 2024 Meža Māja. Visas tiesības aizsargātas.</div>
+</footer>
+
+<script>
+// ─── Gallery Data ───
+const galleryImages = [
+  { title: "Viesu māja ziemā", emoji: "🏡", color: "#D4C5A9" },
+  { title: "Ezera skats", emoji: "🏞️", color: "#A8C4B8" },
+  { title: "Pirts ēka", emoji: "🧖", color: "#C4A87C" },
+  { title: "Ozolu numurs", emoji: "🛏️", color: "#B8A88A" },
+  { title: "Brokastis", emoji: "🥐", color: "#D4B896" },
+  { title: "Dārzs vasarā", emoji: "🌻", color: "#A8B89C" },
+  { title: "Ezers rudenī", emoji: "🍂", color: "#C4A868" },
+  { title: "Kamīnzāle", emoji: "🔥", color: "#B89C7C" },
+  { title: "Terase", emoji: "☀️", color: "#C8B898" },
+  { title: "Ziemas ainava", emoji: "❄️", color: "#C8D4E0" },
+  { title: "Pirts interjers", emoji: "🪵", color: "#A89878" },
+  { title: "Romantiķu vakars", emoji: "🕯️", color: "#B8A078" },
+];
+
+// Build gallery
+const grid = document.getElementById('galleryGrid');
+galleryImages.forEach((img, i) => {
+  const isLarge = (i === 0 || i === 5);
+  const div = document.createElement('div');
+  div.className = 'gallery-item' + (isLarge ? ' large' : '');
+  div.style.background = img.color;
+  div.onclick = () => openLightbox(i);
+  div.innerHTML = `<span class="g-emoji" style="font-size:${isLarge ? 60 : 36}px">${img.emoji}</span><span class="g-title sans">${img.title}</span><div class="gallery-overlay"></div>`;
+  grid.appendChild(div);
+});
+
+// ─── Nav scroll effect ───
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+function scrollToSection(id) {
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  event.target.classList.add('active');
+}
+
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// ─── Lightbox ───
+let currentLb = 0;
+function openLightbox(i) {
+  currentLb = i;
+  updateLightbox();
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox() { document.getElementById('lightbox').classList.remove('open'); }
+function navLightbox(dir) {
+  currentLb = Math.max(0, Math.min(galleryImages.length - 1, currentLb + dir));
+  updateLightbox();
+}
+function updateLightbox() {
+  const img = galleryImages[currentLb];
+  document.getElementById('lightboxContent').style.background = img.color;
+  document.getElementById('lbEmoji').textContent = img.emoji;
+  document.getElementById('lbTitle').textContent = img.title;
+  document.getElementById('lbCounter').textContent = (currentLb + 1) + ' / ' + galleryImages.length;
+}
+document.addEventListener('keydown', e => {
+  if (!document.getElementById('lightbox').classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft') navLightbox(-1);
+  if (e.key === 'ArrowRight') navLightbox(1);
+});
+
+// ─── Booking form ───
+let currentService = 'room';
+let guestCount = 2;
+
+function setService(btn, type) {
+  currentService = type;
+  document.querySelectorAll('.service-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('roomSelect').style.display = (type === 'room' || type === 'both') ? 'block' : 'none';
+  document.getElementById('ritualSelect').style.display = (type === 'ritual' || type === 'both') ? 'block' : 'none';
+}
+
+function changeGuests(delta) {
+  guestCount = Math.max(1, Math.min(10, guestCount + delta));
+  document.getElementById('guestCount').textContent = guestCount;
+}
+
+function bookRoom(name) {
+  scrollToSection('rezervacija');
+  setTimeout(() => {
+    setService(document.querySelectorAll('.service-btn')[0], 'room');
+    document.getElementById('roomField').value = name;
+  }, 500);
+}
+
+function bookRitual(name) {
+  scrollToSection('rezervacija');
+  setTimeout(() => {
+    setService(document.querySelectorAll('.service-btn')[1], 'ritual');
+    document.getElementById('ritualField').value = name;
+  }, 500);
+}
+
+function submitBooking() {
+  const name = document.getElementById('nameField').value;
+  const email = document.getElementById('emailField').value;
+  const arrive = document.getElementById('arriveField').value;
+  if (!name || !email || !arrive) { alert('Lūdzu aizpildiet obligātos laukus!'); return; }
+  document.getElementById('bookingForm').style.display = 'none';
+  document.getElementById('successMsg').classList.add('show');
+  setTimeout(() => {
+    document.getElementById('successMsg').classList.remove('show');
+    document.getElementById('bookingForm').style.display = 'block';
+    document.getElementById('nameField').value = '';
+    document.getElementById('emailField').value = '';
+    document.getElementById('phoneField').value = '';
+    document.getElementById('arriveField').value = '';
+    document.getElementById('departField').value = '';
+    document.getElementById('notesField').value = '';
+  }, 5000);
+}
+</script>
+</body>
+</html>
